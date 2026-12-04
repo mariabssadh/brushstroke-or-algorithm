@@ -1,9 +1,9 @@
-# Brushstroke or Algorithm? 🎨🤖
+# Brushstroke or Algorithm?
 ### Teaching a neural network to tell human art from AI art
 
-People can no longer reliably tell human paintings from AI-generated ones. In one study, participants guessed correctly only about **54%** of the time, barely better than a coin flip (Silva et al., 2024). That leads to artists being falsely accused of using AI, and AI images being sold as hand-made work.
+People are no longer able differentiate human paintings from AI-generated ones. In one study, participants were only able to guess which are which about **54%** of the time (Silva et al., 2024). That leads to artists being falsely accused of using AI, and AI images being sold as hand-made work.
 
-In this project, I trained deep learning models to classify a painting as **human-made or AI-generated**, and then asked the harder question:
+In this project, I trained deep learning models to classify a painting as **human-made or AI-generated**, and then asked:
 
 > **Does the model still work on images from an AI tool it has never seen?**
 
@@ -11,7 +11,7 @@ In this project, I trained deep learning models to classify a painting as **huma
 
 ---
 
-## 🔑 Key findings
+## Key findings
 
 | | Result |
 |---|---|
@@ -26,7 +26,7 @@ In this project, I trained deep learning models to classify a painting as **huma
 
 ---
 
-## 📊 Data
+## Data
 
 **[AI-ArtBench](https://www.kaggle.com/datasets/ravidussilva/real-ai-art)** (Kaggle, MIT licence): 185,015 paintings in 10 art styles.
 
@@ -40,7 +40,7 @@ I used a balanced sample: **16,000 training / 4,000 validation / 4,000 test** im
 
 ---
 
-## 🧠 Models
+## Models
 
 I built four models in PyTorch, each a step up from the last:
 
@@ -57,13 +57,13 @@ I also ran experiments on the CNN, changing one setting at a time: learning rate
 
 ---
 
-## 🔍 Investigating a shortcut
+## Investigating a shortcut
 
 Stable Diffusion images start at 768×768, while the others start at 256×256, so the models might have been spotting *how much an image was shrunk* rather than real signs of AI. I tested this by resizing all images the same way and retraining. Detection of the unseen tool rose 2–4×, so size was partly a shortcut, but the models still missed about 90% of unseen-tool images.
 
 ---
 
-## ⚖️ Ethical considerations
+## Ethical considerations
 
 - **False accusations** can hurt artists' reputation and income, so I tracked the false positive rate and tested higher decision thresholds.
 - A model's output is a **probability, not proof**, so real use needs human review and a way to appeal.
@@ -72,7 +72,7 @@ Stable Diffusion images start at 768×768, while the others start at 256×256, s
 
 ---
 
-## ▶️ How to run
+## How to run
 
 1. Open `ai_art_detector.ipynb` in **Google Colab**.
 2. Go to **Runtime → Change runtime type → T4 GPU**.
@@ -85,7 +85,7 @@ The full run takes about 1.5–2 hours on a T4 GPU.
 
 ---
 
-## 📁 Repository structure
+## Repository structure
 
 ```
 ├── ai_art_detector.ipynb   # Full notebook: data checks, models, experiments, analysis
@@ -97,14 +97,18 @@ The full run takes about 1.5–2 hours on a T4 GPU.
 
 ---
 
-## 📄 License
+## License
 
 The code in this repository is released under the [MIT License](LICENSE). The paintings shown in the notebook outputs and in `images/` come from the [AI-ArtBench](https://www.kaggle.com/datasets/ravidussilva/real-ai-art) dataset or were generated for testing, and remain the property of their original owners.
 
 ---
 
-## 📚 References
+## References
 
 - Silva, R. et al. (2024). *ArtBrain: An explainable end-to-end toolkit for classification and attribution of AI-generated art and style.* arXiv:2412.01512.
 - Liao, P., Li, X., Liu, X., & Keutzer, K. (2022). *The ArtBench dataset: Benchmarking generative models with artworks.* arXiv:2206.11404.
 - He, K., Zhang, X., Ren, S., & Sun, J. (2016). *Deep residual learning for image recognition.* CVPR.
+
+## Use of AI
+
+I used Claude, an AI assistant by Anthropic, to help plan the project, write and debug the notebook code, interpret the results, and draft and edit the written explanations. I ran all the experiments myself in Google Colab, checked every result against the notebook outputs, and reviewed and edited all content.
